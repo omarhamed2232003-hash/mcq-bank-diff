@@ -4,6 +4,17 @@ import { diffBanks, formatDiff, formatMarkdown, hasDifferences } from '../src/di
 
 const usage = 'usage: mcq-bank-diff <before.json> <after.json> [--format text|json|markdown] [--summary-only] [--exit-code]';
 
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+if (process.argv.includes('--version') || process.argv.includes('-v')) {
+  console.log(pkg.version);
+  process.exit(0);
+}
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(usage);
+  process.exit(0);
+}
+
 const [, , beforePath, afterPath, ...flags] = process.argv;
 if (!beforePath || !afterPath || beforePath.startsWith('--') || afterPath.startsWith('--')) {
   console.error(usage);

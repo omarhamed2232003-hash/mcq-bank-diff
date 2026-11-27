@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- `--version` and `--help` on the CLI; `--help` exits 0 instead of 2.
+- `CONTRIBUTING.md`: adding a change class, the rules that must stay true, and
+  how to report a wrong diff.
+- CI matrix now runs Node 20, 22 and 24. Tests 17/17.
 ## 0.3.0
 
 - `--format markdown` (and `formatMarkdown(diff)`) prints the diff as a
