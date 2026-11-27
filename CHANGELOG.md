@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- `test/docs-links.test.js`: every relative link in the documentation must point
+  at a file that exists. Tests 18/18.
 ## 0.3.1
 
 - `--version` and `--help` on the CLI; `--help` exits 0 instead of 2.
