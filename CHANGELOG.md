@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.4
+
+- README: a short "Part of a set" section naming the three sibling tools.
 ## 0.3.3
 
 - `test/readme-covers-api.test.js`: every exported function must be named in the

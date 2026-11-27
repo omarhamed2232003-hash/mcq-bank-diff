@@ -92,6 +92,16 @@ console.log(formatDiff(diff));
 - It compares content, not correctness: a changed explanation is reported whether or not the new one is right. Pair it with a linter such as `mcq-bank-lint` for the answer-key audit.
 - Ids are the identity. A question whose id changed is reported as one removed and one added, even if the text is identical.
 
+## Part of a set
+
+Four small tools that share one question-bank format:
+
+- [thanaweya-mcq-kit](https://github.com/omarhamed2232003-hash/thanaweya-mcq-kit) — the engine and the sample bank.
+- [mcq-bank-lint](https://github.com/omarhamed2232003-hash/mcq-bank-lint) — audits each key against its own explanation.
+- [mcq-exam-paper](https://github.com/omarhamed2232003-hash/mcq-exam-paper) — a printable paper and key.
+
+`docs/PIPELINE.md` in the engine repository shows how they compose.
+
 ## License
 
 MIT.
