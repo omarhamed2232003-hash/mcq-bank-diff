@@ -1,0 +1,23 @@
+{
+  "name": "mcq-bank-diff",
+  "version": "0.1.0",
+  "description": "Compare two versions of a multiple-choice question bank: what was added, removed, and what changed under the same id.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mcq-bank-diff": "bin/mcq-bank-diff.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcq",
+    "questions",
+    "diff",
+    "question-bank",
+    "arabic"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
