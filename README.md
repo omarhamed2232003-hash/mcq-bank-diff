@@ -22,6 +22,7 @@ node bin/mcq-bank-diff.js before.json after.json
 mcq-bank-diff before.json after.json
 mcq-bank-diff before.json after.json --format json
 mcq-bank-diff before.json after.json --exit-code   # CI gate: exit 1 when anything differs
+mcq-bank-diff before.json after.json --summary-only # one line, for a CI log
 ```
 
 ```

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- `--summary-only` prints a single line (`added 1, removed 0, changed 0,
+  metadata 0, unchanged 1`) for CI logs where the full per-question list would
+  bury the result. It composes with `--exit-code`, so a build can fail quietly
+  and print one line saying why.
+- 11 tests (was 10).
 ## 0.1.0
 
 - `diffBanks(before, after)`: added, removed, changed (stem, options, key,

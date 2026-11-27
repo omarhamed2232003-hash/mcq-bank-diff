@@ -110,3 +110,15 @@ test('the CLI emits JSON and rejects bad usage', () => {
   assert.equal(run(file, join(dir, 'missing.json')).status, 2);
   assert.equal(run(file, file, '--format', 'yaml').status, 2);
 });
+
+test('--summary-only prints one line, for a CI log', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'bank-diff-summary-'));
+  const before = join(dir, 'before.json');
+  const after = join(dir, 'after.json');
+  writeFileSync(before, JSON.stringify(bank(question())));
+  writeFileSync(after, JSON.stringify(bank(question(), question({ id: 'q-2' }))));
+
+  const result = run(before, after, '--summary-only');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), 'added 1, removed 0, changed 0, metadata 0, unchanged 1');
+});

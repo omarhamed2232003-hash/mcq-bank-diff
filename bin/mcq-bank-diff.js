@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { diffBanks, formatDiff, hasDifferences } from '../src/diff.js';
 
-const usage = 'usage: mcq-bank-diff <before.json> <after.json> [--format text|json] [--exit-code]';
+const usage = 'usage: mcq-bank-diff <before.json> <after.json> [--format text|json] [--summary-only] [--exit-code]';
 
 const [, , beforePath, afterPath, ...flags] = process.argv;
 if (!beforePath || !afterPath || beforePath.startsWith('--') || afterPath.startsWith('--')) {
@@ -27,7 +27,10 @@ const read = (path) => {
 
 const diff = diffBanks(read(beforePath), read(afterPath));
 
+const summaryLine = (d) => `added ${d.summary.added}, removed ${d.summary.removed}, changed ${d.summary.changed}, metadata ${d.summary.metadataOnly}, unchanged ${d.summary.unchanged}`;
+
 if (format === 'json') console.log(JSON.stringify(diff, null, 2));
+else if (flags.includes('--summary-only')) console.log(summaryLine(diff));
 else console.log(formatDiff(diff));
 
 // --exit-code turns the tool into a CI gate: 1 when anything differs.
