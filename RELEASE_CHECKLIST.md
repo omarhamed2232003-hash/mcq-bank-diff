@@ -25,5 +25,5 @@
 
 - [ ] The "ids are identity" assumption is stated in the release notes.
 - [ ] `--summary-only` and `--exit-code` compose as documented, checked against a real bank change.
-- [ ] 11 tests pass, including each change class and the usage errors.
+- [ ] `npm test` passes, including each change class and the usage errors. The count in the CI log is the authority; do not write a number here.
 - [ ] The example commands in the README still run with the current CLI flags.
