@@ -40,6 +40,24 @@ before 251, after 251, unchanged 246
 
 Exit codes: `0` when the comparison ran (with or without differences unless `--exit-code` is set), `1` when `--exit-code` is set and anything differs, `2` for bad usage or an unreadable file.
 
+## Markdown for a pull request
+
+```bash
+mcq-bank-diff before.json after.json --format markdown
+```
+
+Prints a summary line and one list per change class, so the result can be pasted into a PR comment:
+
+```
+**1 added, 1 removed, 1 changed, 0 metadata-only** — 2 → 2 questions, 0 unchanged
+
+### Changed (1)
+
+- `q1`: key
+```
+
+`formatMarkdown(diff)` is exported for the same output from code.
+
 ## What counts as what
 
 | Change | Reported as |

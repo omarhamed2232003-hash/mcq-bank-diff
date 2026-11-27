@@ -130,3 +130,32 @@ export function formatDiff(diff) {
   lines.push(`before ${summary.before}, after ${summary.after}, unchanged ${summary.unchanged}`);
   return lines.join('\n');
 }
+
+/**
+ * The same diff as Markdown, for a pull-request comment or a release note.
+ * Deliberately plain: a list per change class and one summary line, so it
+ * reads in a comment box without a renderer.
+ */
+export function formatMarkdown(diff) {
+  const { summary } = diff;
+  const lines = [
+    `**${summary.added} added, ${summary.removed} removed, ${summary.changed} changed, ${summary.metadataOnly} metadata-only** — ${summary.before} → ${summary.after} questions, ${summary.unchanged} unchanged`,
+  ];
+
+  if (!hasDifferences(diff)) {
+    lines.push('', 'No differences.');
+    return lines.join('\n');
+  }
+
+  const section = (title, items, render) => {
+    if (items.length === 0) return;
+    lines.push('', `### ${title} (${items.length})`, '');
+    for (const item of items) lines.push(`- ${render(item)}`);
+  };
+
+  section('Added', diff.added, (id) => `\`${id}\``);
+  section('Removed', diff.removed, (id) => `\`${id}\``);
+  section('Changed', diff.changed, (item) => `\`${item.id}\`: ${item.fields.join(', ')}`);
+  section('Metadata only', diff.metadataOnly, (item) => `\`${item.id}\`: ${item.fields.join(', ')}`);
+  return lines.join('\n');
+}

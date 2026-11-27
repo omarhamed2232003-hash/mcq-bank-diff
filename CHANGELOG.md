@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- `--format markdown` (and `formatMarkdown(diff)`) prints the diff as a
+  summary line plus one list per change class, ready to paste into a pull
+  request comment.
+- Tests 15/15: the markdown shape, the no-difference case, the CLI output and
+  the refusal of an unknown format.
 ## 0.2.1
 
 - `RELEASE_CHECKLIST.md`: what has to happen before the first tag, split into
