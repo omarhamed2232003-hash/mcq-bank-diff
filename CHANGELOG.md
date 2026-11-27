@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- `test/readme-covers-api.test.js`: every exported function must be named in the
+  README.
 ## 0.3.2
 
 - `test/docs-links.test.js`: every relative link in the documentation must point
