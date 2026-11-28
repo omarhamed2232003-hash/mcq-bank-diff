@@ -94,6 +94,18 @@ console.log(formatDiff(diff));
 - It compares content, not correctness: a changed explanation is reported whether or not the new one is right. Pair it with a linter such as `mcq-bank-lint` for the answer-key audit.
 - Ids are the identity. A question whose id changed is reported as one removed and one added, even if the text is identical.
 
+## Tests
+
+```bash
+npm test
+```
+
+The suite covers every change class against a real pair of bank versions, the case that matters most (same id, different answer), the markdown summary shape, and the usage errors. It carries no dependencies and runs in CI on Node 20, 22 and 24.
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md). A new change class needs a fixture pair that produces it and a test that pins the label, because the label is what a reviewer reads in a pull request.
+
 ## Part of a set
 
 Four small tools that share one question-bank format:

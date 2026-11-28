@@ -1,6 +1,6 @@
 {
   "name": "mcq-bank-diff",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Compare two versions of a multiple-choice question bank: what was added, removed, and what changed under the same id.",
   "type": "module",
   "license": "MIT",
