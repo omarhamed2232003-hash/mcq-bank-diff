@@ -1,5 +1,7 @@
 # mcq-bank-diff
 
+**Where this stands:** [STATUS.md](STATUS.md) — what is verified, who reviewed it, and what is not verified yet.
+
 Compare two versions of a multiple-choice question bank: what was added, what was removed, and what kept its id but changed in a way a student would notice.
 
 Zero dependencies, one file out, works on any bank shaped like `{ "questions": [ { "id", "stem", "options", "answerIndex" | "answerIndices", "explanation" } ] }`.
